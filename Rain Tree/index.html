@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rain Tree: an explainer</title>
+  <meta name="description" content="An outdoor light installation for a fire lookout. When you touch the rainwater, a mirror acrylic tree slowly lights up from the bottom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <img src="images/hero.jpg" alt="A rendering of Rain Tree standing in a dark pond at night: curved clear acrylic branches with star and water drop charms, lit from where the trunk meets the water." width="1200" height="600">
+    <h1>Rain Tree</h1>
+    <p class="lede">An outdoor light installation for a fire lookout. It stands in a pond near the tower. When you touch the rainwater, the tree slowly lights up from the bottom, then fades.</p>
+
+    <div class="meta">
+      <div>
+        <p class="meta-label">Remix of</p>
+        <p>Touchy-feely Lamp + Color Mixing Lamp</p>
+      </div>
+      <div>
+        <p class="meta-label">Built with</p>
+        <p>Arduino Uno, a capacitive touch module, a WS2812B LED strip and mirror acrylic</p>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#what">What it is</a></li>
+        <li><a href="#who">Who it’s for</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#remix">The remix</a></li>
+        <li><a href="#made">How it was made</a></li>
+        <li><a href="https://github.com/YOUR-USERNAME/rain-tree">Source on GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <p class="pull">Without water, a touch makes no light. Without a touch, the water stays dark.</p>
+
+
+    <section id="what">
+      <h2>What it is</h2>
+      <p>Rain Tree is a small sculpture, about sixty centimetres tall, made of mirror acrylic. Two trunk plates slot together into a cross, and curved branches reach out in four directions. Charms hang from the branches on thread and turn in the wind.</p>
+      <p>The tree stands in water. When you put your hand into the water, light rises from under the surface and climbs into the trunk, holds for a moment, then fades back to a soft glow. Rain fills it, wind moves it, and your touch wakes it.</p>
+    </section>
+
+
+    <section id="who">
+      <h2>Who it’s for</h2>
+      <p>Rain Tree is for the Lookout: a person who lives and works alone at a remote post, with little power and a weak or missing connection. Their days follow a routine. They watch the land and the sky, write down the weather, and check in when they can. The landscape is huge, but there is nobody nearby to share it with.</p>
+      <p>Most devices built for a place like this are about safety and data. I wanted to design for a different need: company. Rain Tree does not send messages or track anything. It needs no screen and no signal. It offers a small ritual instead. After the rain, the Lookout walks outside, touches the water, and something answers back.</p>
+      <p>The tree is meant to stand directly in a pond or a shallow pool near the lookout, so the weather becomes part of the device. Its mirror surface holds the clouds on a grey morning. At night it becomes a quiet lamp. Over time, rain and wind stop being only things to record and become something to live alongside.</p>
+      <figure>
+        <img src="images/lookout.jpg" alt="Rain Tree standing in a shallow pond outside a remote lookout, reflecting the cloudy sky." width="720" height="405">
+        <figcaption>The tree stands in water near the lookout, where the rain collects. The prototype uses an acrylic box to stand in for the pond.</figcaption>
+      </figure>
+    </section>
+
+
+    <section id="how">
+      <h2>How it works</h2>
+      <p>The water itself is the sensor. A capacitive touch module reads your hand through a short copper wire that sits in the box.</p>
+      <p>An Arduino Uno then drives a WS2812B LED strip under the water box. The water glows first, and the light climbs up through the clear trunk.</p>
+
+      <h3>Interact</h3>
+      <ol class="steps">
+        <li><span class="number">01</span> Let the rain fill the box.</li>
+        <li><span class="number">02</span> Touch the water.</li>
+        <li><span class="number">03</span> The tree lights up from the bottom, then slowly fades.</li>
+      </ol>
+
+      <dl class="flow">
+        <div>
+          <dt>Rainwater</dt>
+          <dd>The water becomes the sensor</dd>
+        </div>
+        <div>
+          <dt>Touch</dt>
+          <dd>Your hand changes the capacitance</dd>
+        </div>
+        <div>
+          <dt>Arduino Uno</dt>
+          <dd>Reads the signal and controls the light</dd>
+        </div>
+        <div>
+          <dt>Light</dt>
+          <dd>LEDs under the water box</dd>
+        </div>
+      </dl>
+
+      <p>The input is a hand in the water. The output is light that grows slowly, so the response feels calm rather than like a switch.</p>
+      <figure>
+        <img src="images/how-it-works.jpg" alt="A hand touching the water at the base of Rain Tree while light rises into the trunk." width="720" height="405">
+        <figcaption>Touch the water, and the light climbs from the water into the tree.</figcaption>
+      </figure>
+    </section>
+
+
+    <section id="remix">
+      <h2>The remix</h2>
+      <p>Rain Tree combines two projects from the Arduino Starter Kit.</p>
+      <div class="cards">
+        <div>
+          <h3><a href="https://www.hackster.io/luis-estades/project-13-touchy-feely-lamp-ce74d1">Touchy-feely Lamp</a></h3>
+          <p>Turns a piece of foil into a touch sensor that switches a light on. I kept touch as the trigger, but replaced the foil with water, so the sensor becomes part of the landscape.</p>
+        </div>
+        <div>
+          <h3><a href="https://www.instructables.com/Color-Mixing-Lamp-Arduino-Project-Instructable">Color Mixing Lamp</a></h3>
+          <p>Controls how bright a light is, so it can change smoothly instead of just turning on or off. I used that idea for the slow rise and fade, so the light feels like it is growing.</p>
+        </div>
+      </div>
+      <p>Both lamps are indoor objects you control. The remix asks a different question: what if the lamp could only wake up with help from the weather?</p>
+    </section>
+
+
+    <section id="made">
+      <h2>How it was made</h2>
+
+      <h3>Before Rain Tree</h3>
+      <div class="cards">
+        <div>
+          <h4>A. Gear flower</h4>
+          <p>A kinetic flower built from 13 bevel gears. Turning one gear opens and closes all the petals, and the gears become part of the look.</p>
+        </div>
+        <div>
+          <h4>B. Heartbeat Flower</h4>
+          <p>A bracelet with a heart rate sensor, worn by family far away, makes a flower in the lookout glow with their heartbeat. It needed too many sensors for the time we had, so I moved to Rain Tree.</p>
+        </div>
+      </div>
+
+      <h3>Shaping the tree</h3>
+      <p>I sketched the tree by hand, turned the sketches into laser cut files, and went through ten versions before cutting. Two identical acrylic plates slot into a cross for the trunk, and every branch keeps its own curve from my sketch. Glue turned out simpler and cleaner than screws.</p>
+
+      <h3>Materials</h3>
+      <p>Waterjet cut metal was my first idea, but acrylic was easier to cut and lighter. For a mirror look, I compared chrome pigment powder, mirror effect spray paint and self adhesive mirror film.</p>
+      <ul class="finishes">
+        <li>Waterjet cut metal</li>
+        <li>Chrome pigment powder</li>
+        <li>Mirror effect spray paint</li>
+        <li>Self adhesive mirror film</li>
+        <li class="chosen">One sided mirror acrylic</li>
+      </ul>
+      <p>The film was hard to apply cleanly, so I switched to one sided mirror acrylic. Cut with the mirror side facing down, it gave a stronger, cleaner reflection. The star and water drop charms hang on fishing line and turn in the wind.</p>
+      <figure>
+        <img src="images/process.jpg" alt="Three photos of making Rain Tree. Top left, the circuit: an Arduino Uno, a capacitive touch sensor on a breadboard and an LED strip. Bottom left, a drawing of the tree's form, turned on its side. Right, the clear acrylic tree in its water box on a table." width="720" height="405">
+        <figcaption>The circuit, the form, and the built tree.</figcaption>
+      </figure>
+
+      <h3>Light and code</h3>
+      <p>All the LEDs sit under the water box and shine up into the tree. The sensor flickered and was slow to reset, so one touch starts an eight second glow: water first, then the tree, then a fade. A manual switch in the code backs up the demo.</p>
+
+      <h3>Reflection</h3>
+      <p>Each concept went through at least ten rounds of iteration. With the budget and materials I had, Rain Tree is not yet what I imagined. Metal or two sided mirror acrylic would make it better.</p>
+
+      <h3>Who made what</h3>
+      <p>Jarrah: concept iteration, research, form design, laser cut files, Arduino code, fabrication and assembly, poster, material purchasing, final adjustments.</p>
+      <p>Mena: soldering, material purchasing, charm assembly, Arduino connection.</p>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <p>Page by Jarrah Li. Device made with Mena.</p>
+    <p>INTD-216, Emily Carr University, Fall 2026.</p>
+    <p>Hand-coded in HTML and CSS.</p>
+    <a href="https://github.com/YOUR-USERNAME/rain-tree">Source on GitHub</a>
+  </footer>
+
+</body>
+</html>
